@@ -200,6 +200,7 @@ function pseq_target_coefficient_recursive(
     coefficient_cache::Dict{Tuple,C},
     predecessor_cache::Dict{Tuple,Dict{Tuple,Int}},
 ) where {T<:Integer,C<:Integer}
+    c = pseq_matrix_canonical_state(c)
     key = (c, term)
     cached = get(coefficient_cache, key, nothing)
     cached === nothing || return cached
@@ -400,6 +401,7 @@ function pseq_target_all_twos_packed(
     ::Type{T},
     ::Type{C},
 ) where {T<:Integer,C<:Integer}
+    c = pseq_matrix_canonical_state(c)
     n = length(c)
     iseven(n) || error("all-2 recurrence received an odd-length c state")
 
@@ -426,6 +428,7 @@ function pseq_target_all_twos_recursive(
     ::Type{C},
     cache::Dict{Tuple,C},
 ) where {T<:Integer,C<:Integer}
+    c = pseq_matrix_canonical_state(c)
     cached = get(cache, c, nothing)
     cached === nothing || return cached
 
