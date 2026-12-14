@@ -230,6 +230,9 @@ end
     )
 
     for (c, term) in cases
+        auto_value, auto_stats = Drop1.pseq_matrix_target_coefficient(
+            collect(c), collect(term), Int128; with_stats=true,
+        )
         packed_value, packed_stats = Drop1.pseq_matrix_target_coefficient(
             collect(c), collect(term), Int128;
             with_stats=true, state_backend=:packed,
@@ -238,7 +241,8 @@ end
             collect(c), collect(term), Int128;
             with_stats=true, state_backend=:tuple,
         )
-        @test packed_value == tuple_value == drop1_coefficient_from_c(c, term)
+        @test auto_value == packed_value == tuple_value == drop1_coefficient_from_c(c, term)
+        @test auto_stats.state_backend === :packed
         @test packed_stats.state_backend === :packed
         @test tuple_stats.state_backend === :tuple
         @test packed_stats.packed_width > 0
