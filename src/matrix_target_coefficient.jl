@@ -726,7 +726,8 @@ function pseq_matrix_target_recursive!(
             end
             feasible || continue
 
-            remaining_weight = target_weight - cost_a
+            # The allocator consumes the fixed a_i=c_i entries in A itself.
+            remaining_weight = target_weight
             remaining_weight <= remaining_capacity || continue
             pseq_matrix_target_allocate!(
                 ctx, c, pattern, a, 1,
