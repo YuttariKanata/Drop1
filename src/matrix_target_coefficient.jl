@@ -331,6 +331,7 @@ end
 function pseq_matrix_pack_parameters(weights::AbstractVector{<:Integer})
     n = length(weights)
     n > 0 && iseven(n) || return nothing
+    all(value -> value > 0, weights) || return nothing
 
     max_value = maximum(weights)
     max_value <= typemax(Int) || return nothing
