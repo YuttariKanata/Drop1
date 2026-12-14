@@ -393,11 +393,12 @@ end
 
 @inline function pseq_matrix_make_child_key(
     ::Type{Tuple},
-    c::AbstractVector{T},
+    c,
     positions::Vector{Int},
     a::Vector{Int},
     width::Int,
-)::Tuple where {T<:Integer}
+)::Tuple
+    T = eltype(c)
     child = Vector{T}(undef, length(positions))
     for (j, position) in enumerate(positions)
         @inbounds child[j] = c[position] - T(a[position])
@@ -688,7 +689,7 @@ end
 
 function pseq_matrix_target_allocate!(
     ctx::PSeqMatrixTargetContext{C},
-    c::AbstractVector{T},
+    c,
     pattern::PSeqTargetPattern,
     a::Vector{Int},
     position_index::Int,
@@ -697,7 +698,8 @@ function pseq_matrix_target_allocate!(
     positive_run::Int,
     target_weight::Int,
     contributions::Dict{K,C},
-)::Nothing where {C<:Integer,T<:Integer,K}
+)::Nothing where {C<:Integer,K}
+    T = eltype(c)
     stats = ctx.stats
     stats.allocation_nodes += 1
     remaining_weight <= remaining_capacity || return nothing
@@ -787,10 +789,11 @@ end
 
 function pseq_matrix_target_children!(
     ctx::PSeqMatrixTargetContext{C},
-    c::AbstractVector{T},
+    c,
     target_index::Int,
     child_coefficients::Dict{K,C},
-)::Nothing where {C<:Integer,T<:Integer,K}
+)::Nothing where {C<:Integer,K}
+    T = eltype(c)
     stats = ctx.stats
     n = length(c)
     target_weight = @inbounds ctx.target[target_index]
@@ -874,7 +877,7 @@ function pseq_matrix_target_recursive!(
 
     child_coefficients = Dict{Tuple,C}()
     pseq_matrix_target_children!(
-        ctx, collect(c), target_index, child_coefficients,
+        ctx, c, target_index, child_coefficients,
     )
 
     total = zero(C)
@@ -986,7 +989,7 @@ function pseq_matrix_target_forward!(
 
         for (state, path_coefficient) in frontier
             pseq_matrix_target_children!(
-                ctx, collect(state), current_target_index, child_coefficients,
+                ctx, state, current_target_index, child_coefficients,
             )
 
             for (child, local_coefficient) in child_coefficients
