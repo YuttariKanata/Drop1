@@ -215,6 +215,11 @@ end
     term = (2, 2, 3, 5)
     @test drop1_coefficient_from_c(reverse(c), term) ==
           drop1_coefficient_from_c(c, term)
+
+    all_twos_c = (1, 2, 3, 4)
+    all_twos_term = ntuple(_ -> 2, 5)
+    @test drop1_coefficient_from_c(reverse(all_twos_c), all_twos_term) ==
+          drop1_coefficient_from_c(all_twos_c, all_twos_term)
 end
 
 @testset "All-2 adjacent-pair coefficient recurrence" begin
